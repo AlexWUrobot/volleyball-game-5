@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Chick Volley — 1v1 Volleyball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main class="frame">
+  <header class="marquee">
+    <span class="bulb-row" aria-hidden="true"></span>
+    <h1>CHICK&nbsp;VOLLEY</h1>
+    <p class="tagline">retro 1v1 volleyball · first to 15</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="game" width="768" height="432"></canvas>
+
+    <!-- Menu overlay -->
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <div class="panel-title">SELECT MODE</div>
+        <button class="btn" data-mode="ai">🐣 &nbsp;1V1 VS COMPUTER</button>
+        <button class="btn" data-mode="local">👥 &nbsp;1V1 LOCAL (one keyboard)</button>
+        <button class="btn" data-mode="ai2">🐥 &nbsp;2V2 — YOU + CPU ALLY</button>
+        <button class="btn" data-mode="coop">🐥 &nbsp;2V2 LOCAL CO-OP VS CPU</button>
+        <div class="online-row">
+          <button class="btn small" data-mode="host2">🌐 ROOM 1V1</button>
+          <button class="btn small" data-mode="host4">🌐 ROOM 2V2</button>
+        </div>
+        <div class="join-row">
+          <input id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false" />
+          <button class="btn small" id="joinBtn">JOIN</button>
+        </div>
+        <div id="menuMsg" class="msg"></div>
+        <div class="controls-hint">
+          <div><b>Move/Jump:</b> ← → and ↑ (Local P2: A D W)</div>
+          <div><b>ATTACK = YOUR VOICE!</b> 🎤 shout past the 80% line to smash</div>
+          <div>Hold ↑ while shouting for a rising loft · shout in midair to spike down</div>
+          <div><b>2v2 tip:</b> jump off your teammate's head for a tower spike!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Waiting-for-opponent overlay -->
+    <div id="lobby" class="overlay hidden">
+      <div class="panel">
+        <div class="panel-title">ROOM CODE</div>
+        <div id="roomCode" class="room-code">— — — —</div>
+        <div id="lobbyCount" class="lobby-count">PLAYERS 1 / 2</div>
+        <p class="msg">Share this code with your friends.<br/>Game starts when the room is full.</p>
+        <button class="btn small" id="cancelHost">CANCEL</button>
+      </div>
+    </div>
+
+    <!-- Touch controls (shown on touch devices) -->
+    <div id="touch" class="touch hidden">
+      <div class="tgroup">
+        <button data-k="ArrowLeft">◀</button>
+        <button data-k="ArrowRight">▶</button>
+      </div>
+      <div class="tgroup">
+        <button data-k="ArrowUp">JUMP</button>
+        <button data-k="Space">HIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- live voice meters: one vertical bar per player, tick at the 80% trigger line -->
+  <div id="bars" class="voicebars hidden"></div>
+  <div id="micNote" class="mic-note hidden"></div>
+
+  <footer class="credits">an original homage to the classic 1v1 volleyball games of the 90s</footer>
+</main>
+
+<script src="game.js"></script>
+</body>
+</html>
